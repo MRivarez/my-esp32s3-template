@@ -21,13 +21,11 @@
 ## 🛠️ 使用方法
 1. **克隆仓库**
    ```bash
-   git clone htts:github.com/
-
+   https://github.com/MRivarez/my-esp32s3-template.git
 2. **清理并编译**
    ```bash
    idf.py fullclean
    idf.py build
-
 3. **烧录**
    ```bash
    idf.py flash monitor
