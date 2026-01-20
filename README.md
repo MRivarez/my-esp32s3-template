@@ -21,13 +21,23 @@
 ## 🛠️ 使用方法
 1. **克隆仓库**
    ```bash
-   git clone htts:github.com/
-
+   https://github.com/MRivarez/my-esp32s3-template.git
 2. **清理并编译**
    ```bash
    idf.py fullclean
    idf.py build
-
 3. **烧录**
    ```bash
    idf.py flash monitor
+## 🌿 功能分支说明
+本项目通过不同的分支展示具体的外设应用，可以通过切换分支来查看对应的Demo：
+| 分支名称 | 功能描述 | 核心外设 |
+| :--- | :--- | :--- |
+| `main` | **黄金骨架**——已配置16MB Flash + 8MB PSRAM自检 | - |
+| [`feat-rgb-blink`](../../tree/feat-rgb-blink) | **板载RGB闪烁**——演示RMT/led_strip驱动 | GPIO48（RGB） |
+| `feat-st7789-lcd` | (规划中) 2.0寸屏幕驱动演示。 | SPI LCD |
+
+### 如何克隆特定分支？
+如果你只想克隆 RGB 项目，可以使用：
+```bash
+git clone -b feat-rgb-blink https://github.com/MRivarez/my-esp32s3-template.git
