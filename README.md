@@ -34,7 +34,7 @@ storage,  data, spiffs,  ,        0x5E0000,
 
 ## 🧠 双核负载规划 (CPU Load Strategy)
 
-针对“XX项目”的需求，本项目对 ESP32-S3 的两个核心进行了严格分工。
+针对高性能应用需求，本项目对 ESP32-S3 的两个核心进行了严格分工。
 
 | **任务类型**      | **绑定核心** | **优先级** | **规划理由**                                 |
 | ----------------- | ------------ | ---------- | -------------------------------------------- |
@@ -51,6 +51,7 @@ storage,  data, spiffs,  ,        0x5E0000,
 | [`feat-rgb-blink`](../../tree/feat-rgb-blink) | **板载RGB闪烁**——演示RMT/led_strip驱动 | GPIO48（RGB） | `idf.py add-dependency "espressif/led_strip^3.0.0"` |
 | [`feat-st7789v-lcd`](../../tree/feat-st7789v-lcd) | **SPI LCD**2.0寸屏幕驱动演示 | FreeRTOS双核调度 + 8x16字符库 | - |
 | [feat-lvgl](../../tree/feat-st7789v-lcd) | **LVGL**图形库屏幕演示 | FreeRTOS双核调度+LVGL图形库 | `idf.py add-dependency "lvgl/lvgl^9.2.2"`  `idf.py add-dependency "espressif/esp_lvgl_port^2.3.1"` |
+| [feat-ov2640-cam](../../tree/feat-ov2640-cam) | **OV2640**摄像头采集 | OV2640 + DMA | `idf.py add-dependency "espressif/esp32-camera^2.0"` |
 
 ## 🛠️ 硬件避坑与引脚规划 (N16R8 专用)
 
@@ -71,11 +72,12 @@ storage,  data, spiffs,  ,        0x5E0000,
 - **内存管理**：字符刷新建议使用 `MALLOC_CAP_DMA` 申请静态缓冲区，防止高频刷新下的内存碎片导致花屏。
 ### 2. 摄像头引脚 (OV2640 DVP)
 
-| **信号组**         | **引脚映射**                        |
-| ------------------ | ----------------------------------- |
-| **控制线**         | SIOC:11, SIOD:10, RESET:3, PWDN:2   |
-| **同步线**         | VSYNC:14, HREF:12, PCLK:13, XCLK:15 |
-| **数据线 (D0-D7)** | 16, 17, 18, **8**, 38, 39, 40, 41   |
+|     **信号组**     |          **引脚映射**          |      备注      |
+| :----------------: | :----------------------------: | :------------: |
+|    **I²C控制**     |         SDA：1，SCL：2         |    SCCB协议    |
+|     **同步线**     |    VSYNC:3, HREF:46, PCLK:8    |    关键时序    |
+| **数据线 (D0-D7)** | 11, 12, 13, 14, 15, 16, 17, 18 |    并行数据    |
+|      **其他**      |  XCLK: NC, RST: NC, PWDN: NC   | 软件控制或悬空 |
 
 ## 🚀 快速开始
 
